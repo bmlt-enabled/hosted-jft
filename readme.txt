@@ -1,11 +1,12 @@
 === Hosted JFT ===
 
 Contributors: pjaudiomv, bmltenabled
+Donate link: https://bmltproject.org/donate/
 Tags: jft, just for today, narcotics anonymous, na, hosted jft
 Requires at least: 5.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -55,6 +56,10 @@ If using the widget these two additional settings should be set, jft_page_url an
 1. screenshot-1.png
 
 == Changelog ==
+
+= 1.2.1 =
+
+* Updates for WordPress compataility.
 
 = 1.2.0 =
 

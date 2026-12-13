@@ -3,7 +3,7 @@
  * Plugin Name: Hosted JFT
  * Plugin URI: https://wordpress.org/plugins/hosted-jft/
  * Description: Allows an NA Community to host their own translated version of the Just For Today (JFT) via the [hosted_jft] shortcode or the Hosted JFT widget.
- * Version: 1.2.0
+ * Version: 1.2.1
  * Author: bmltenabled
  * Author URI: https://bmlt.app
  * License: GPL v2 or later
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'HOSTED_JFT_VERSION', '1.2.0' );
+define( 'HOSTED_JFT_VERSION', '1.2.1' );
 
 require_once __DIR__ . '/includes/class-hosted-jft-widget.php';
 
@@ -40,6 +40,8 @@ class Hosted_JFT {
 	/** Legacy pretty-URL path kept for backwards compatibility with existing consumers. */
 	const LEGACY_ENDPOINT = 'get-jft';
 
+	const DONATE_URL = 'https://bmltproject.org/donate/';
+
 	public static function get_instance(): self {
 		if ( null === self::$instance ) {
 			self::$instance = new self();
@@ -55,6 +57,7 @@ class Hosted_JFT {
 		add_action( 'rest_api_init', [ static::class, 'register_rest_routes' ] );
 		add_action( 'template_redirect', [ static::class, 'handle_legacy_endpoint' ] );
 		add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), [ static::class, 'settings_link' ] );
+		add_filter( 'plugin_row_meta', [ static::class, 'plugin_row_meta' ], 10, 2 );
 	}
 
 	// -------------------------------------------------------------------------
@@ -236,6 +239,13 @@ class Hosted_JFT {
 		return $links;
 	}
 
+	public static function plugin_row_meta( array $links, string $file ): array {
+		if ( plugin_basename( __FILE__ ) === $file ) {
+			$links[] = '<a href="' . esc_url( self::DONATE_URL ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Donate', 'hosted-jft' ) . '</a>';
+		}
+		return $links;
+	}
+
 	public static function register_settings(): void {
 		register_setting(
 			self::SETTINGS_GROUP,
@@ -287,6 +297,13 @@ class Hosted_JFT {
 		?>
 		<div class="wrap">
 			<h1><?php esc_html_e( 'Hosted JFT Plugin Settings', 'hosted-jft' ); ?></h1>
+			<div class="card">
+				<h2><?php esc_html_e( 'Support the BMLT Project', 'hosted-jft' ); ?></h2>
+				<p><?php esc_html_e( 'Hosted JFT is built and maintained by volunteers. Your donations help cover hosting, content delivery, and the other services that keep BMLT tools free for everyone who uses them.', 'hosted-jft' ); ?></p>
+				<p>
+					<a href="<?php echo esc_url( self::DONATE_URL ); ?>" target="_blank" rel="noopener noreferrer" class="button button-primary"><?php esc_html_e( 'Donate', 'hosted-jft' ); ?></a>
+				</p>
+			</div>
 			<form action="options.php" method="post">
 				<?php
 				settings_fields( self::SETTINGS_GROUP );
